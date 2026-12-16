@@ -52,9 +52,6 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
     .data-status-head h2{margin:0;color:var(--navy);font-size:15px}.data-status-head button{min-height:30px;padding:3px 6px;font-size:13px}
     .data-status-card p{margin:5px 0 0;font-size:13px;line-height:1.45;color:#4B5563}.data-status-card strong{display:block;margin-top:3px;color:var(--navy);font-size:17px}
     .data-status-card[data-tone=bad] .data-status-detail{color:#A32125}
-    .session-options{margin-top:14px;padding-top:12px;border-top:1px solid var(--border)}
-    .session-options summary{width:fit-content;color:var(--navy);font-size:14px;font-weight:700;cursor:pointer}
-    .session-options p{margin:10px 0;color:var(--grey);font-size:14px;line-height:1.5}
     @media print{.data-status{display:none!important}}
     .workflow{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-bottom:20px}.workflow-step{position:relative;text-align:center;padding:10px 6px;color:var(--grey);font-size:13px}.workflow-step:before{content:"";position:absolute;top:24px;left:0;right:0;height:3px;background:var(--border)}.workflow-step:first-child:before{left:50%}.workflow-step:last-child:before{right:50%}.workflow-dot{position:relative;z-index:1;width:30px;height:30px;border-radius:50%;background:#fff;border:3px solid var(--border);display:grid;place-items:center;margin:0 auto 8px;font-size:12px;font-weight:900}.workflow-step.done .workflow-dot{background:var(--green);border-color:var(--green);color:#fff}.workflow-step.done:before{background:var(--green)}.workflow-step.active .workflow-dot{background:var(--yellow);border-color:var(--navy);color:var(--navy)}.workflow-step.active{color:var(--navy);font-weight:800}
     .session-grid{display:grid;grid-template-columns:1.1fr 1fr 1.4fr 1fr;gap:14px;align-items:end}.session-open{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end;margin-top:16px;padding-top:16px;border-top:1px solid var(--border)}.session-banner{display:flex;justify-content:space-between;gap:16px;align-items:center;background:var(--blue-soft);border:1px solid #D7DEF5;border-radius:8px;padding:15px 17px;margin-top:16px}.session-banner strong{color:var(--navy)}.stage-tag,.tag{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:5px 9px;font-size:12px;font-weight:800}.stage-tag{background:var(--yellow);color:var(--text)}.tag.neutral{background:#EEF0F3;color:#4C5564}.tag.good{background:var(--green-soft);color:var(--green)}.tag.warn{background:var(--yellow-soft);color:#6C5600}.tag.bad{background:var(--red-soft);color:#A32125}.tag.blue{background:var(--blue-soft);color:var(--navy)}.session-actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:16px}.locked-note{font-size:13px;color:var(--grey);margin-right:auto;align-self:center}
@@ -188,29 +185,13 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
         <button class="nav" data-view="panduan"><span>?</span>Panduan</button>
         <button class="nav" data-view="admin" hidden><span>⚙</span>Admin</button>
       </nav>
-      <div class="sidebar-foot">Supabase<br><span id="sidebar-state">Menunggu login</span><br><br>CUI INVENTORY / V13.2</div>
+      <div class="sidebar-foot">CUI INVENTORY / V13.3</div>
     </aside>
     <div class="workspace">
       <header class="topbar"><span class="breadcrumb">Operasional / Supply Chain / <strong id="crumb">Stok opname</strong></span><div class="account"><span id="account-email" class="account-email"></span><span id="account-role" class="tag blue"></span><button id="logout-button" class="secondary">Keluar</button></div></header>
       <main>
         <section class="page-head"><div><p class="eyebrow">INVENTORY WORKSPACE</p><h1 id="page-title">Stok opname</h1><p id="page-description">Kelola Hit 1, Hit 2, dan validasi dalam urutan yang terkunci.</p></div></section>
         <div id="fatal" class="notice error" hidden></div>
-        <section class="data-status" aria-label="Status data stok">
-          <div id="sap-data-status" class="data-status-card" role="status">
-            <div class="data-status-head"><h2>SAP → Supabase</h2></div>
-            <p>Master stok terakhir berhasil diperbarui · CUI dan PAU</p>
-            <strong id="sap-data-time">Belum diketahui</strong>
-            <p id="sap-data-detail" class="data-status-detail">Menunggu data Supabase.</p>
-            <p id="sap-data-cached" hidden>Informasi dari pemeriksaan sebelumnya.</p>
-          </div>
-          <div id="web-data-status" class="data-status-card">
-            <div class="data-status-head"><h2>Supabase → Web</h2><button id="check-master-data" class="text-btn" type="button">Periksa data Supabase</button></div>
-            <div role="status"><p>Terakhir berhasil membaca master gudang</p>
-              <strong id="web-data-time">Belum terbaca</strong>
-              <p id="web-data-detail" class="data-status-detail">Menunggu pemeriksaan.</p>
-            </div>
-          </div>
-        </section>
         <section id="view-opname" class="view">
           <div id="workflow" class="workflow"></div>
           <section class="panel session-panel">
@@ -241,17 +222,28 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
             <label id="session-mode-label" hidden>Jenis sesi<select id="session-mode"><option value="production">Operasional</option><option value="test">Uji</option></select></label>
             <div id="session-open" class="session-open"><label>Sesi yang sudah tersimpan<select id="session-select"><option value="">Pilih sesi…</option></select></label><button id="open-session" class="secondary">Buka sesi</button></div>
             <div id="session-banner" class="session-banner" hidden></div><div id="session-actions" class="session-actions"></div>
-            <details id="opname-session-options" class="session-options" hidden>
-              <summary>Opsi sesi</summary>
-              <p>Pilih sesi khusus untuk pemeriksaan yang hanya mencatat barang temuan. Saat opname rutin, gunakan <strong>Tambahkan item temuan</strong> di dalam Hit 1.</p>
-              <button type="button" class="secondary" data-start-found>Mulai sesi khusus temuan</button>
-            </details>
           </section>
           <div id="stats" class="stats" aria-label="Dashboard stok opname"></div>
           <div id="opname-company-progress"></div>
           <div id="opname-queue"></div>
         </section>
         <section id="view-hasil" class="view" hidden>
+          <section class="data-status" aria-label="Status data stok">
+            <div id="sap-data-status" class="data-status-card" role="status">
+              <div class="data-status-head"><h2>SAP → Supabase</h2></div>
+              <p>Master stok terakhir berhasil diperbarui · CUI dan PAU</p>
+              <strong id="sap-data-time">Belum diketahui</strong>
+              <p id="sap-data-detail" class="data-status-detail">Menunggu data Supabase.</p>
+              <p id="sap-data-cached" hidden>Informasi dari pemeriksaan sebelumnya.</p>
+            </div>
+            <div id="web-data-status" class="data-status-card">
+              <div class="data-status-head"><h2>Supabase → Web</h2><button id="check-master-data" class="text-btn" type="button">Periksa data Supabase</button></div>
+              <div role="status"><p>Terakhir berhasil membaca master gudang</p>
+                <strong id="web-data-time">Belum terbaca</strong>
+                <p id="web-data-detail" class="data-status-detail">Menunggu pemeriksaan.</p>
+              </div>
+            </div>
+          </section>
           <section class="panel">
             <div class="panel-head"><div><h2>Progres gudang</h2><p>Item unik yang tercatat pada tanggal pilihan, dibandingkan dengan total item di master gudang saat ini.</p></div><button id="report-refresh" class="secondary" type="button">Muat ulang laporan</button></div>
             <div class="classification-grid"><label>Tanggal laporan (WIB)<input id="cycle-export-date" type="date"></label><label>Jenis hitung<select id="report-type"><option value="opname">Stok opname</option><option value="cycle">Cycle count</option></select></label>
@@ -293,7 +285,6 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
             </details>
             <div class="button-row">
               <button id="cycle-generate" class="primary" disabled>Mulai sesi</button>
-              <button id="cycle-found-start" class="secondary" type="button" disabled>Mulai sesi khusus temuan</button>
               <button id="cycle-continue" class="primary" disabled>Lanjutkan sesi</button>
               <button id="cycle-refresh" class="secondary" hidden>Muat ulang sesi</button>
               <button id="cycle-end" class="secondary" disabled>Akhiri sesi</button>
@@ -348,7 +339,7 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
           <div class="panel-head"><div><h2>Alur kerja wajib</h2><p>Tahap tidak dapat dilewati.</p></div></div>
           <div class="guide-grid"><article class="guide-card"><h3>Stok opname</h3><p>Hitung semua item di Hit 1. Akhiri Hit 1 untuk melihat OK atau SELISIH. Hit 2 berisi item selisih, dan validasi berisi item yang masih selisih setelah Hit 2 ditutup.</p></article><article class="guide-card"><h3>Hitung per rak</h3><p>Scan QR atau pilih barang. Isi 0 jika barang kosong. Untuk blok dan rak yang sudah dihitung, pilih Tambah jumlah atau Ganti hitungan.</p></article><article class="guide-card"><h3>Cycle count</h3><p>Lanjutkan daftar yang masih terbuka. Sesi berikutnya melewati item yang sudah dihitung hari ini. Buka Hasil &amp; histori untuk melihat progres dan ekspor.</p></article><article class="guide-card"><h3>Label QR</h3><p>Buat satu label atau impor Excel, lalu cetak label QR dengan kode dan deskripsi barang.</p></article></div>
         </section></section>
-        <footer><span>PT Central Utama Indowarna</span><span>Inventory Control · WIB</span><span id="footer-state">Supabase</span></footer>
+        <footer><span>PT Central Utama Indowarna</span><span>Inventory Control · WIB</span></footer>
       </main>
     </div>
   </div>
@@ -450,17 +441,17 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
       clearTimeout(toastTimer);
       toastTimer=setTimeout(()=>$('toast').classList.remove('show'),3500);
     }
-    function setState(message){
-      $('sidebar-state').textContent=message;
-      $('footer-state').textContent=message;
-    }
     function showFatal(message){$('fatal').hidden=false;$('fatal').textContent=message}
     function hideFatal(){$('fatal').hidden=true;$('fatal').textContent=''}
     async function rpc(name,params={}){
       const {data,error}=await sb.rpc(name,params);
       if(error){
         const version=name==='cui_admin_delete_operational'?'V12':'V11';
-        throw Error(['PGRST202','PGRST204','42703'].includes(error.code)?'Periksa apakah pembaruan Supabase sampai '+version+' sudah dijalankan, lalu muat ulang aplikasi.':error.message);
+        if(['PGRST202','PGRST204','42703'].includes(error.code)){
+          throw Error('Periksa apakah pembaruan Supabase sampai '+version+' sudah dijalankan, lalu muat ulang aplikasi.');
+        }
+        const message=name==='cui_inventory_start_scoped'?error.message.split(' Gunakan Mulai sesi khusus temuan')[0]:error.message;
+        throw Error(message);
       }
       return data;
     }
@@ -480,7 +471,7 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
         working=false;
         if(button?.isConnected){
           button.disabled=false;
-          if(['cycle-generate','cycle-found-start','cycle-continue','cycle-end'].includes(button.id))renderCycleActions(work.cycle?.session);
+          if(['cycle-generate','cycle-continue','cycle-end'].includes(button.id))renderCycleActions(work.cycle?.session);
         }
       }
     }
@@ -703,7 +694,6 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
         detail.textContent=snapshot.warehouses.length?'Master gudang berhasil dibaca.':'Master terbaca. Belum ada gudang untuk akses ini.';
         if(snapshot.device_clock)detail.textContent+=' Waktu dari perangkat.';
         displaySapStatus(snapshot);
-        setState('Supabase aktif');
       }catch(error){
         if(version!==accessVersion)return;
         $('web-data-status').dataset.tone='bad';
@@ -711,7 +701,6 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
         $('sap-data-status').dataset.tone='warn';
         $('sap-data-cached').hidden=!sapStatusKnown;
         if(!sapStatusKnown)$('sap-data-detail').textContent='Status SAP belum dapat diperiksa.';
-        setState('Perlu pemeriksaan');
         if(applyMaster)throw error;
       }finally{
         if(version===accessVersion)button.disabled=false;
@@ -736,19 +725,17 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
         $('app-shell').hidden=false;
         $('account-email').textContent=user.email||'Pengguna terdaftar';
         renderRoleAccess();
-        setState('Memuat master gudang…');
         await checkMasterData(true);
         if(version!==accessVersion||currentUser?.id!==user.id)return;
         await listSessions();
         if(version!==accessVersion)return;
-        setState('Supabase aktif');
         renderWork('opname');
         renderWork('cycle');
         setView(location.hash.slice(1)||'opname');
       }catch(error){
         if(version!==accessVersion)return;
         if($('app-shell').hidden)showFormError('access-error',error.message);
-        else{showFatal(error.message);setState('Perlu pemeriksaan')}
+        else showFatal(error.message);
       }
     }
     async function applyAuth(session){
@@ -840,7 +827,7 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
     async function reloadWork(type,id,reset=false){
       await setWork(type,await rpc('cui_inventory_state',{p_id:id}),reset);
     }
-    async function startWork(type,foundOnly=false){
+    async function startWork(type){
       if(!canCount())throw Error('Hanya Penghitung atau Admin yang dapat memulai sesi.');
       const prefix=type==='opname'?'session':'cycle';
       const grouped=type==='opname'&&usesGroupedExcel();
@@ -853,21 +840,17 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
       if(!scope)throw Error('Pilih perusahaan dan gudang.');
       const excel=type==='opname'&&usesExcel();
       if(excel&&!opnameImport)throw Error('Pilih file Excel dan tunggu sampai pemeriksaan selesai.');
-      if(!foundOnly&&!classOptions[prefix].ready)throw Error('Tunggu sampai pilihan klasifikasi barang siap.');
-      if(foundOnly&&excel)throw Error('Pilih Supabase untuk membuat sesi khusus temuan.');
+      if(!classOptions[prefix].ready)throw Error('Tunggu sampai pilihan klasifikasi barang siap.');
       if(grouped&&new Set(filteredOpnameImport().map(item=>item.company)).size<2)throw Error('Pilih klasifikasi yang mencakup minimal dua perusahaan.');
       const target=Number($('cycle-target').value);
-      if(!foundOnly&&type==='cycle'&&(!Number.isSafeInteger(target)||target<1||target>2147483647))throw Error('Isi target cycle count dengan bilangan bulat minimal 1.');
+      if(type==='cycle'&&(!Number.isSafeInteger(target)||target<1||target>2147483647))throw Error('Isi target cycle count dengan bilangan bulat minimal 1.');
       if(type==='cycle')cycleLookupVersion++;
       const params={
         ...scope,
         p_campaign:type==='opname'?$('campaign').value.trim():null,
         p_companion:type==='opname'?$('companion').value.trim():null,
       };
-      const sessionId=foundOnly?await rpc('cui_inventory_start_found_only',{
-        p_type:type,p_company:scope.p_company,p_warehouse:scope.p_warehouse,p_branch:scope.p_branch,p_campaign:params.p_campaign,
-        p_companion:params.p_companion,p_test:scope.p_test,
-      }):excel?
+      const sessionId=excel?
         await rpc(grouped?'cui_inventory_start_grouped_excel':'cui_inventory_start_excel',{...params,p_items:opnameImport.items}):
         await rpc('cui_inventory_start_scoped',{...params,p_type:type,p_limit:type==='cycle'?target:null});
       if(type==='opname')await listSessions();
@@ -1077,7 +1060,6 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
     function renderCycleActions(session){
       $('cycle-generate').disabled=!canCount()||!cycleChecked||Boolean(cycleCandidate)||isCounting(session);
       $('cycle-generate').textContent=session?.status==='completed'?'Mulai sesi berikutnya':'Mulai sesi';
-      $('cycle-found-start').disabled=!canCount()||!selectedScope('cycle')||Boolean(cycleCandidate)||isCounting(session);
       $('cycle-continue').disabled=!cycleCandidate||Boolean(session&&cycleCandidate.id===session.id);
       $('cycle-continue').textContent=cycleCandidate?.status==='completed'?'Lihat hasil hari ini':'Lanjutkan sesi';
       $('cycle-end').disabled=!canCount()||!isCounting(session);
@@ -1124,9 +1106,6 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
         $('session-actions').innerHTML=(canCount()?'<button type="button" class="'+startStyle+'" data-start-opname>'+startLabel+'</button>':'')+
           (session?'<button type="button" class="secondary" data-refresh-work="opname">Muat ulang sesi</button>':'')+
           (action&&allowed?'<button type="button" class="primary" data-advance-work="opname">'+action+'</button>':'');
-        const options=$('opname-session-options');
-        options.hidden=!canCount()||usesExcel()||Boolean(session&&session.status!=='completed');
-        if(options.hidden)options.open=false;
       }
       const host=$(type==='opname'?'opname-queue':'cycle-list');
       if(!session){host.replaceChildren();return}
@@ -2437,7 +2416,6 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
     $('opname-template').addEventListener('click',event=>doWork(event.currentTarget,downloadOpnameTemplate));
     $('cycle-mode').addEventListener('change',()=>refreshCycleContext());
     $('cycle-generate').addEventListener('click',event=>doWork(event.currentTarget,()=>startWork('cycle')));
-    $('cycle-found-start').addEventListener('click',event=>doWork(event.currentTarget,()=>startWork('cycle',true)));
     $('cycle-continue').addEventListener('click',event=>doWork(event.currentTarget,continueCycle));
     $('cycle-refresh').addEventListener('click',event=>doWork(event.currentTarget,()=>reloadWork('cycle',work.cycle.session.id)));
     $('cycle-end').addEventListener('click',event=>doWork(event.currentTarget,()=>advanceWork('cycle')));
@@ -2559,7 +2537,6 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
       if(Object.hasOwn(action,'retryCycle'))refreshCycleContext(Boolean(work.cycle));
       if(action.calendarDay)pickCalendarDay(action.calendarDay);
       if(Object.hasOwn(action,'startOpname'))doWork(button,()=>startWork('opname'));
-      if(Object.hasOwn(action,'startFound'))doWork(button,()=>startWork('opname',true));
       if(action.addFound)openFound(action.addFound);
       if(action.refreshWork)doWork(button,()=>reloadWork(action.refreshWork,work[action.refreshWork].session.id));
       if(action.advanceWork)doWork(button,()=>advanceWork(action.advanceWork));
