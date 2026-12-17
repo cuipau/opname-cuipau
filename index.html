@@ -141,6 +141,113 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
     #qr-item-status{margin:12px 0 0}
     @media(max-width:1100px){.qr-form{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(max-width:767px){.qr-form{grid-template-columns:1fr}}
+    /* V14 guide only: independent native accordions; no application logic changes. */
+    #view-panduan .v14-help{color:var(--text);font-size:14px;line-height:1.6}
+    #view-panduan .v14-help h2{font-size:20px;line-height:1.3;margin:0 0 6px}
+    #view-panduan .v14-help h3{font-size:16px;line-height:1.45;color:var(--navy);margin:22px 0 8px}
+    #view-panduan .v14-help h4{font-size:14px;color:var(--navy);margin:14px 0 6px}
+    #view-panduan .v14-help p{margin:0 0 12px;overflow-wrap:anywhere}
+    #view-panduan .v14-help ul,#view-panduan .v14-help ol{margin:8px 0 14px;padding-left:22px}
+    #view-panduan .v14-help li{padding-left:3px;margin:5px 0}
+    #view-panduan .v14-help-intro{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+    #view-panduan .v14-help-intro p{color:var(--grey);max-width:800px}
+    #view-panduan .v14-help-preflight{background:var(--yellow-soft);border:1px solid #F2D56E;border-left:4px solid var(--yellow);border-radius:8px;padding:14px 16px;margin:12px 0 18px}
+    #view-panduan .v14-help-preflight h3{margin:0 0 6px}
+    #view-panduan .v14-help-preflight ul{margin:0}
+    #view-panduan .v14-help summary{cursor:pointer}
+    #view-panduan .v14-help summary:focus-visible,#view-panduan .v14-help-link:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+    #view-panduan .v14-help-roles,#view-panduan .v14-help-sub{border:1px solid var(--border);background:var(--bg);border-radius:8px;padding:12px 15px;margin:12px 0}
+    #view-panduan .v14-help-roles>summary,#view-panduan .v14-help-sub>summary{font-weight:700;color:var(--navy);line-height:1.5}
+    #view-panduan .v14-help-roles[open]>summary,#view-panduan .v14-help-sub[open]>summary{margin-bottom:12px}
+    #view-panduan .v14-help-roles-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
+    #view-panduan .v14-help-roles-grid>div,#view-panduan .v14-help-two>div{border:1px solid var(--border);border-radius:7px;background:white;padding:12px 14px;min-width:0}
+    #view-panduan .v14-help-roles-grid strong,#view-panduan .v14-help-two strong{display:block;color:var(--navy);margin-bottom:5px}
+    #view-panduan .v14-help-roles-grid p,#view-panduan .v14-help-two p{margin-bottom:0}
+    #view-panduan .v14-help-roles>p:last-child{margin-bottom:0}
+    #view-panduan .v14-help-module{border:1px solid var(--border);border-radius:10px;margin:12px 0;background:white;min-width:0;overflow:hidden}
+    #view-panduan .v14-help-module:last-child{margin-bottom:0}
+    #view-panduan .v14-help-module>summary{display:flex;align-items:center;gap:13px;min-height:78px;padding:15px 17px;list-style:none}
+    #view-panduan .v14-help-module>summary::-webkit-details-marker{display:none}
+    #view-panduan .v14-help-module>summary:hover,#view-panduan .v14-help-module[open]>summary{background:var(--blue-soft)}
+    #view-panduan .v14-help-module>summary:focus-visible{outline-offset:-4px}
+    #view-panduan .v14-help-module[open]>summary{border-bottom:1px solid var(--border)}
+    #view-panduan .v14-help-icon{display:grid;place-items:center;flex:0 0 44px;height:44px;border-radius:9px;background:var(--navy);color:white;font-size:25px;line-height:1}
+    #view-panduan .v14-help-results .v14-help-icon{background:var(--blue)}
+    #view-panduan .v14-help-cycle .v14-help-icon{background:var(--green)}
+    #view-panduan .v14-help-qr .v14-help-icon{background:#475569}
+    #view-panduan .v14-help-module-name{min-width:0;flex:1}
+    #view-panduan .v14-help-module-name strong{display:block;font-size:17px;color:var(--navy);line-height:1.3;margin-bottom:5px}
+    #view-panduan .v14-help-module-name small{display:block;font-size:13px;color:var(--grey);line-height:1.45;overflow-wrap:anywhere}
+    #view-panduan .v14-help-chevron{width:11px;height:11px;flex:0 0 11px;border:solid var(--navy);border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 4px 5px 0}
+    #view-panduan .v14-help-module[open] .v14-help-chevron{transform:rotate(225deg);margin-top:6px}
+    #view-panduan .v14-help-body{padding:18px 20px;min-width:0}
+    #view-panduan .v14-help-topline{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+    #view-panduan .v14-help-topline p{color:var(--grey)}
+    #view-panduan .v14-help-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 13px;border:1px solid var(--border);border-radius:6px;color:var(--navy);font-weight:700;text-decoration:none;white-space:nowrap;background:var(--bg)}
+    #view-panduan .v14-help-link:hover{background:var(--blue-soft)}
+    #view-panduan .v14-help-flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;list-style:none;padding:0!important;margin:12px 0 6px!important}
+    #view-panduan .v14-help-flow-four{grid-template-columns:repeat(4,minmax(0,1fr))}
+    #view-panduan .v14-help-flow li{margin:0;padding:10px 8px;border:1px solid #D9E0F4;border-top:3px solid var(--blue);border-radius:7px;background:var(--blue-soft);text-align:center;min-width:0}
+    #view-panduan .v14-help-flow li:last-child{border-top-color:var(--green);background:var(--green-soft)}
+    #view-panduan .v14-help-flow b,#view-panduan .v14-help-flow span{display:block;overflow-wrap:anywhere}
+    #view-panduan .v14-help-flow b{font-size:13px;color:var(--navy)}
+    #view-panduan .v14-help-flow span{font-size:12px;line-height:1.35;color:#465266;margin-top:4px}
+    #view-panduan .v14-help-caption{font-size:13px;color:var(--grey)}
+    #view-panduan .v14-help-note{padding:12px 14px;background:var(--blue-soft);border-left:3px solid var(--blue);border-radius:6px;margin:12px 0;overflow-wrap:anywhere}
+    #view-panduan .v14-help-definitions{margin:0}
+    #view-panduan .v14-help-definitions>div{display:grid;grid-template-columns:minmax(120px,0.9fr) minmax(0,2.2fr);gap:12px;border-top:1px solid var(--border);padding:10px 0}
+    #view-panduan .v14-help-definitions>div:first-child{border-top:0}
+    #view-panduan .v14-help-definitions dt{color:var(--navy);font-weight:700}
+    #view-panduan .v14-help-definitions dd{margin:0;overflow-wrap:anywhere}
+    #view-panduan .v14-help-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+    #view-panduan .v14-help-example{display:flex;align-items:center;justify-content:center;gap:12px;padding:14px 10px;border-radius:8px;background:var(--bg);border:1px solid var(--border);margin:12px 0 6px}
+    #view-panduan .v14-help-example>div{flex:1;min-width:0;text-align:center}
+    #view-panduan .v14-help-example>div small{display:block;line-height:1.4;font-size:12px;color:var(--grey)}
+    #view-panduan .v14-help-example>div strong{display:block;font-size:25px;line-height:1.4;color:var(--navy)}
+    #view-panduan .v14-help-example>div:last-child strong{color:var(--green)}
+    #view-panduan .v14-help-example>span{font-size:20px;font-weight:700;color:var(--grey)}
+    #view-panduan .v14-help-table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:7px;margin:12px 0}
+    #view-panduan .v14-help-table{border-collapse:collapse;width:100%;min-width:500px;font-size:13px;text-align:left}
+    #view-panduan .v14-help-table th,#view-panduan .v14-help-table td{padding:10px 12px;vertical-align:top;line-height:1.5;border-bottom:1px solid var(--border)}
+    #view-panduan .v14-help-table thead th{color:white;background:var(--navy)}
+    #view-panduan .v14-help-table tbody th{color:var(--navy);min-width:110px}
+    #view-panduan .v14-help-table tbody tr:nth-child(even){background:var(--bg)}
+    #view-panduan .v14-help-table tbody tr:last-child>*{border-bottom:0}
+    #view-panduan .v14-help-table caption{text-align:left;padding:10px 12px;color:var(--grey);font-weight:400;background:var(--bg)}
+    #view-panduan .v14-help-excel-table{min-width:300px}
+    #view-panduan .v14-help-calendar-legend{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 12px}
+    #view-panduan .v14-help-calendar-legend span{display:inline-block;padding:6px 9px;border-radius:6px;border:1px solid var(--border);font-size:13px}
+    #view-panduan .v14-help-legend-active{background:var(--green-soft);color:var(--green)}
+    #view-panduan .v14-help-legend-empty{background:var(--yellow-soft);color:var(--navy)}
+    #view-panduan .v14-help-legend-future{background:var(--bg);color:var(--grey)}
+    #view-panduan .v14-help-count-example>span,#view-panduan .v14-help-count-example>b,#view-panduan .v14-help-count-example>small{display:block;margin-top:7px}
+    #view-panduan .v14-help-count-example>b{font-size:20px;color:var(--navy)}
+    #view-panduan .v14-help-add{border-top:3px solid var(--green)!important}
+    #view-panduan .v14-help-replace{border-top:3px solid var(--blue)!important}
+    #view-panduan .v14-help-reference .v14-help-sub{background:white;margin:10px 0}
+    #view-panduan .v14-help-finish{margin:16px 0 0;background:var(--green-soft);border-color:#C6E8D5;border-left-color:var(--green)}
+    @media(max-width:1100px){
+      #view-panduan .v14-help-roles-grid{grid-template-columns:1fr}
+      #view-panduan .v14-help-topline{flex-direction:column;gap:2px}
+      #view-panduan .v14-help-link{margin-bottom:8px}
+    }
+    @media(max-width:767px){
+      #view-panduan .v14-help-module>summary{gap:10px;padding:13px 11px}
+      #view-panduan .v14-help-body{padding:14px 12px}
+      #view-panduan .v14-help-module-name strong{font-size:16px}
+      #view-panduan .v14-help-icon{flex-basis:37px;height:37px;font-size:21px}
+      #view-panduan .v14-help-two{grid-template-columns:1fr}
+      #view-panduan .v14-help-flow,#view-panduan .v14-help-flow-four{grid-template-columns:1fr}
+      #view-panduan .v14-help-flow li{text-align:left;display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid #D9E0F4;border-left:3px solid var(--blue)}
+      #view-panduan .v14-help-flow li:last-child{border-top-color:#D9E0F4;border-left-color:var(--green)}
+      #view-panduan .v14-help-flow span{text-align:right;margin-top:0}
+      #view-panduan .v14-help-definitions>div{grid-template-columns:1fr;gap:4px}
+      #view-panduan .v14-help-example{gap:5px;padding:9px 5px}
+      #view-panduan .v14-help-example>div strong{font-size:21px}
+      #view-panduan .v14-help-example>div small{font-size:11px}
+      #view-panduan .v14-help-example>span{font-size:16px}
+      #view-panduan .v14-help-link{width:100%;white-space:normal;text-align:center}
+    }
   </style>
 </head>
 <body>
@@ -350,10 +457,354 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
             <div id="admin-sessions" style="margin-top:14px"></div>
           </section>
         </section>
-        <section id="view-panduan" class="view" hidden><section class="panel">
-          <div class="panel-head"><div><h2>Alur kerja wajib</h2><p>Tahap tidak dapat dilewati.</p></div></div>
-          <div class="guide-grid"><article class="guide-card"><h3>Stok opname</h3><p>Hitung semua item di Hit 1. Akhiri Hit 1 untuk melihat OK atau SELISIH. Hit 2 berisi item selisih, dan validasi berisi item yang masih selisih setelah Hit 2 ditutup.</p></article><article class="guide-card"><h3>Hitung per rak</h3><p>Scan QR atau pilih barang. Isi 0 jika barang kosong. Untuk blok dan rak yang sudah dihitung, pilih Tambah jumlah atau Ganti hitungan.</p></article><article class="guide-card"><h3>Cycle count</h3><p>Lanjutkan daftar yang masih terbuka. Sesi berikutnya melewati item yang sudah dihitung hari ini. Buka Hasil &amp; histori untuk melihat progres dan ekspor.</p></article><article class="guide-card"><h3>Label QR</h3><p>Buat satu label atau impor Excel, lalu cetak label QR dengan kode dan deskripsi barang.</p></article></div>
-        </section></section>
+        <section id="view-panduan" class="view" hidden>
+          <section class="panel v14-help">
+            <div class="v14-help-intro">
+              <div>
+                <h2>Panduan operasional gudang</h2>
+                <p>Petunjuk untuk Penghitung, Validator, dan Admin. Pilih panduan di bawah untuk melihat langkah kerja, contoh, dan solusi kendala.</p>
+              </div>
+              <span class="tag blue">V14</span>
+            </div>
+
+            <div class="v14-help-preflight">
+              <h3>Sebelum mulai menghitung</h3>
+              <ul>
+                <li>Pastikan akun aktif pada cabang yang benar.</li>
+                <li>Cek waktu pembaruan SAP → Supabase di Hasil &amp; histori.</li>
+                <li>Pastikan perusahaan, gudang, satuan, dan stok acuan sesuai.</li>
+                <li>Koordinasikan penerimaan, pengeluaran, dan perpindahan barang selama penghitungan agar selisih dapat direkonsiliasi.</li>
+              </ul>
+            </div>
+
+            <details class="v14-help-roles">
+              <summary>Hak akses dan jenis sesi</summary>
+              <div class="v14-help-roles-grid">
+                <div><strong>Penghitung</strong><p>Memulai sesi, mencatat dan mengoreksi fisik, menutup Hit 1/Hit 2 serta Cycle Count.</p></div>
+                <div><strong>Validator</strong><p>Meninjau selisih, menyimpan jumlah final, menutup opname, melihat dan mengekspor hasil opname serta temuan.</p></div>
+                <div><strong>Admin</strong><p>Menjalankan fungsi Penghitung dan Validator, memilih sumber Excel dan jenis sesi, serta mengelola akses.</p></div>
+              </div>
+              <p><strong>Operasional:</strong> gunakan untuk pekerjaan nyata. <strong>Uji:</strong> gunakan untuk pengujian. Pilihan jenis sesi tersedia bagi Admin. Jangan mencampur data uji dengan laporan operasional.</p>
+            </details>
+
+            <details class="v14-help-module v14-help-opname">
+              <summary>
+                <span class="v14-help-icon" aria-hidden="true">▦</span>
+                <span class="v14-help-module-name"><strong>Stok Opname</strong><small>Pembuatan sesi, Hit 1, Hit 2, validasi, dan Excel</small></span>
+                <span class="v14-help-chevron" aria-hidden="true"></span>
+              </summary>
+              <div class="v14-help-body">
+                <div class="v14-help-topline">
+                  <p>Penghitungan persediaan secara menyeluruh atau sesuai klasifikasi, dengan urutan hitung yang terkunci.</p>
+                  <a class="v14-help-link" href="#opname">Buka Stok opname →</a>
+                </div>
+                <ol class="v14-help-flow" aria-label="Alur stok opname">
+                  <li><b>Hit 1</b><span>Semua item sesi</span></li>
+                  <li><b>Hit 1 ditutup</b><span>Periksa hasil</span></li>
+                  <li><b>Hit 2</b><span>Item selisih</span></li>
+                  <li><b>Validasi</b><span>Selisih tersisa</span></li>
+                  <li><b>Selesai</b><span>Hasil final</span></li>
+                </ol>
+                <p class="v14-help-caption">Hit 2 atau Validasi dapat dilewati otomatis apabila tahap tersebut tidak diperlukan.</p>
+
+                <h3>1. Buat atau buka sesi</h3>
+                <ol>
+                  <li>Masuk ke <strong>Stok opname</strong>. Isi <strong>Periode / nama sesi</strong> (contoh: SO Desember 2026) dan pendamping bila ada.</li>
+                  <li>Pilih perusahaan serta gudang. Jika menggunakan Excel gabungan, Admin memilih cabang sesi sebagai gantinya.</li>
+                  <li>Pilih Manufacture, Brand, Subbrand jika diperlukan. Biarkan pada Semua jika tidak ingin membatasi daftar. Tunggu filter selesai dimuat.</li>
+                  <li>Admin memilih Sumber data dan Jenis sesi sesuai kebutuhan. Klik <strong>Mulai / lanjutkan sesi</strong>, atau tombol mulai sesuai sumber Excel yang dipilih.</li>
+                  <li>Untuk pekerjaan yang sudah berjalan, pilih <strong>Sesi yang sudah tersimpan</strong> → <strong>Buka sesi</strong>. Periksa banner nama sesi, cakupan dan tahap agar tidak melanjutkan sesi yang salah.</li>
+                </ol>
+
+                <details class="v14-help-sub">
+                  <summary>Pilih sumber stok acuan (Admin)</summary>
+                  <div>
+                    <dl class="v14-help-definitions">
+                      <div><dt>Supabase</dt><dd>Daftar barang dan stok acuan berasal dari master gudang. Stok acuan disimpan ketika sesi dimulai.</dd></div>
+                      <div><dt>Upload Excel</dt><dd>Satu perusahaan, satu gudang, dan cabang yang sesuai dengan pilihan di web.</dd></div>
+                      <div><dt>Upload Excel gabungan</dt><dd>Beberapa perusahaan pada satu cabang, minimal dua perusahaan. Perusahaan dan kode gudang tiap baris harus cocok dengan master; hasil filter juga harus mencakup minimal dua perusahaan.</dd></div>
+                    </dl>
+                    <h4>Cara menggunakan Excel</h4>
+                    <ol>
+                      <li>Pilih sumber dan cakupan terlebih dahulu. Klik <strong>Unduh template stok opname</strong>.</li>
+                      <li>Isi lembar <strong>Stok Opname</strong>. Tujuh kolom wajib: Perusahaan, Kode Gudang, Cabang, Item Code, Deskripsi Barang, Satuan, Stok Acuan. Manufacture, Brand, Subbrand opsional.</li>
+                      <li>Satu baris per item pada setiap perusahaan dan gudang; jangan ada duplikat. Format kode sebagai teks untuk mempertahankan nol di depan, dan Stok Acuan sebagai angka (maksimal enam desimal, termasuk 0 jika stok nol).</li>
+                      <li>Gunakan .xlsx atau .xls, maksimal 10 MB dan 10.000 item. Hapus data yang tidak dimaksud dari lembar: baris tersembunyi ikut diperiksa.</li>
+                      <li>Unggah file, tunggu pemeriksaan, periksa baris kesalahan, jumlah item, serta pratinjau. Bila sudah sesuai, pilih klasifikasi dan klik <strong>Mulai sesi dari Excel</strong> atau <strong>Mulai sesi gabungan</strong>.</li>
+                    </ol>
+                    <div class="v14-help-note"><b>Contoh struktur:</b> satu item dengan kode yang sama di CUI dan PAU boleh menjadi dua baris berbeda karena identitasnya dipisah menurut perusahaan dan gudang. Gunakan kode perusahaan serta gudang yang benar-benar terdaftar.</div>
+                  </div>
+                </details>
+
+                <h3>2. Hitung Hit 1</h3>
+                <ol>
+                  <li>Pada Daftar Hit 1, cari kode/nama barang atau pilih <strong>Scan QR</strong>. Klik <strong>Hitung</strong> pada barang yang benar.</li>
+                  <li>Catat jumlah fisik di setiap blok/rak. Gunakan petunjuk <em>Cara mencatat fisik per rak</em> yang tersedia di bagian bawah Panduan ini.</li>
+                  <li>Filter status <strong>Belum dihitung</strong>. Untuk item tanpa stok fisik, tetap buat catatan dengan jumlah <strong>0</strong> dan rak yang tepat.</li>
+                  <li>Setelah semua lokasi diperiksa dan setiap item tercatat, klik <strong>Akhiri sesi Hit 1</strong>, lalu konfirmasi.</li>
+                  <li>Periksa hasil <span class="tag good">OK</span>, <span class="tag bad">SELISIH</span>, atau <span class="tag warn">Stok sistem tidak tersedia</span>. Hanya item selisih yang masuk daftar Hit 2.</li>
+                </ol>
+                <div class="v14-help-note"><b>Blind count:</b> form Hit 1 dan Hit 2 tidak menampilkan stok sistem maupun angka hitungan sebelumnya. Hitung barang fisik secara independen.</div>
+
+                <h3>3. Hitung ulang dan validasi</h3>
+                <ol>
+                  <li>Jika ada selisih Hit 1, klik <strong>Mulai Hit 2</strong> dan hitung ulang seluruh lokasi item yang masuk daftar.</li>
+                  <li>Lengkapi hitungan, klik <strong>Akhiri sesi Hit 2</strong>. Item yang masih selisih masuk tahap Validasi.</li>
+                  <li>Validator/Admin klik <strong>Validasi</strong> pada item, periksa Hit 1, Hit 2 dan bukti fisik. Isi <strong>Jumlah final</strong> yang sudah dipastikan benar; dokumentasikan alasan selisih pada Catatan validasi bila perlu. Klik <strong>Simpan validasi item</strong>.</li>
+                  <li>Setelah seluruh validasi selesai, klik <strong>Akhiri stok opname</strong> untuk mengunci hasil. Bila tidak ada tahap lanjutan, sistem dapat langsung menyelesaikan sesi.</li>
+                  <li>Buka Hasil &amp; histori untuk melihat dan mengekspor rekap final (Validator/Admin).</li>
+                </ol>
+
+                <h3>4. Pahami dashboard sesi</h3>
+                <dl class="v14-help-definitions">
+                  <div><dt>Total item gudang / Excel</dt><dd>Jumlah item menurut sumber data. Daftar dalam sesi dapat lebih kecil setelah filter klasifikasi.</dd></div>
+                  <div><dt>Sudah dihitung</dt><dd>Item dengan Hit 1 tersimpan, bukan jumlah rak yang selesai diperiksa.</dd></div>
+                  <div><dt>Masuk Hit 2</dt><dd>Item selisih setelah Hit 1 ditutup, beserta jumlah yang sudah tercatat Hit 2.</dd></div>
+                  <div><dt>Perlu validasi</dt><dd>Selisih Hit 2 yang belum divalidasi setelah Hit 2 ditutup.</dd></div>
+                </dl>
+                <p>Untuk Excel gabungan, tabel <strong>Progres per perusahaan</strong> memisahkan progres tiap perusahaan. Periksa juga filter perusahaan pada daftar item.</p>
+              </div>
+            </details>
+
+            <details class="v14-help-module v14-help-results">
+              <summary>
+                <span class="v14-help-icon" aria-hidden="true">▥</span>
+                <span class="v14-help-module-name"><strong>Hasil &amp; Histori</strong><small>Monitor sinkronisasi, progres harian, aktivitas bulanan, dan ekspor</small></span>
+                <span class="v14-help-chevron" aria-hidden="true"></span>
+              </summary>
+              <div class="v14-help-body">
+                <div class="v14-help-topline">
+                  <p>Gunakan laporan sesuai jenis hitung, tanggal, sesi, dan cabang yang berhak Anda akses.</p>
+                  <a class="v14-help-link" href="#hasil">Buka Hasil &amp; histori →</a>
+                </div>
+
+                <h3>1. Pastikan data master dapat dipercaya</h3>
+                <div class="v14-help-two">
+                  <div><strong>SAP → Supabase</strong><p>Menunjukkan waktu pembaruan master stok terakhir yang berhasil. Perhatikan juga status percobaan terakhir (berhasil, gagal, berjalan, menunggu, atau terhenti).</p></div>
+                  <div><strong>Supabase → Web</strong><p>Menunjukkan waktu terakhir web berhasil membaca master gudang. Klik <strong>Periksa data Supabase</strong> untuk memeriksa pembacaan.</p></div>
+                </div>
+                <div class="v14-help-note"><b>Penting:</b> waktu pembacaan web yang terbaru belum tentu berarti SAP sudah terbaru. Tombol Periksa data Supabase bukan tombol refresh data dari SAP. Jika status sumber belum diketahui atau gagal, koordinasikan dengan Admin/IT.</div>
+
+                <h3>2. Progres gudang harian</h3>
+                <ol>
+                  <li>Pilih <strong>Tanggal laporan (WIB)</strong> dan <strong>Jenis hitung</strong>: Stok opname atau Cycle count. Admin dapat memilih Operasional/Uji.</li>
+                  <li>Gunakan <strong>Muat ulang laporan</strong>. Baca kolom Item dihitung, Total item dan Progres per gudang.</li>
+                  <li>Item dihitung merupakan item unik tercatat pada tanggal pilihan yang ada di master. Item di luar master diinformasikan terpisah.</li>
+                </ol>
+                <div class="v14-help-example">
+                  <div><small>Contoh item unik dihitung</small><strong>20</strong></div>
+                  <span aria-hidden="true">÷</span>
+                  <div><small>Total item master gudang</small><strong>200</strong></div>
+                  <span aria-hidden="true">=</span>
+                  <div><small>Progres gudang</small><strong>10%</strong></div>
+                </div>
+                <p class="v14-help-caption">Angka contoh, bukan data perusahaan. Progres terhadap master saat ini tidak sama dengan persentase penyelesaian target suatu sesi.</p>
+
+                <h3>3. Aktivitas Cycle Count bulanan</h3>
+                <ol>
+                  <li>Pilih <strong>Bulan laporan (WIB)</strong> dan Cabang. Bila tersedia, gunakan Semua cabang yang dapat diakses untuk melihat total.</li>
+                  <li><strong>Hari aktif</strong> berarti ada sedikitnya satu pencatatan fisik pada hari tersebut. Rincian tanggal menunjukkan SKU unik harian per cabang.</li>
+                  <li><strong>SKU unik bulan ini</strong> menghitung item berbeda menurut perusahaan dan gudang pada periode bulan. Item yang sama dihitung beberapa hari tidak menambah SKU bulanan pada identitas gudang yang sama.</li>
+                </ol>
+                <p class="v14-help-caption">Laporan bulanan menggunakan filter bulan/cabang dan jenis sesi, bukan hanya tanggal pada Progres gudang.</p>
+
+                <h3>4. Histori hitungan saya</h3>
+                <ol>
+                  <li>Pakai tanggal dan jenis hitung pada Progres gudang.</li>
+                  <li>Cari kode, nama barang, gudang atau rak → <strong>Cari histori</strong>. Gunakan Sebelumnya/Berikutnya jika hasil lebih dari satu halaman.</li>
+                  <li>Periksa sesi/tahap, waktu WIB, lokasi/rak, tindakan Catat/Tambah/Ganti dan Total rak. Status <strong>Dikoreksi</strong> berarti catatan lama telah dikoreksi; jangan dijumlahkan kembali dengan catatan penggantinya.</li>
+                </ol>
+
+                <h3>5. Pilih jenis ekspor yang tepat</h3>
+                <div class="v14-help-table-wrap">
+                  <table class="v14-help-table">
+                    <thead><tr><th scope="col">Ekspor</th><th scope="col">Filter &amp; syarat</th><th scope="col">Isi file</th></tr></thead>
+                    <tbody>
+                      <tr><th scope="row">Excel cycle count</th><td>Tanggal laporan, perusahaan, gudang, klasifikasi (opsional). Penghitung mengunduh hasil sesi yang telah diakhiri.</td><td>Rekap harian dan Detail per rak.</td></tr>
+                      <tr><th scope="row">Excel opname</th><td>Validator/Admin. Buka sesi dari Stok opname terlebih dahulu; rekap final tersedia setelah sesi selesai. Arsip lama dapat diekspor jika tersedia.</td><td>Stok acuan, Hit 1, Hit 2, Qty Final, Selisih Final, catatan, cakupan.</td></tr>
+                      <tr><th scope="row">Excel temuan</th><td>Validator/Admin. Tanggal temuan, jenis hitung, jenis sesi sesuai filter laporan.</td><td>Item temuan, fisik, penyebab kategori acuan, lokasi/rak dan petugas.</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="v14-help-note"><b>Interpretasi:</b> Selisih final = Qty Final − Stok Acuan. Contoh: stok 100, final 98 berarti kurang 2; final 105 berarti lebih 5. Nilai kosong tidak berarti nol. Rekonsiliasi transaksi setelah waktu acuan sebelum menilai selisih.</div>
+              </div>
+            </details>
+
+            <details class="v14-help-module v14-help-cycle">
+              <summary>
+                <span class="v14-help-icon" aria-hidden="true">↻</span>
+                <span class="v14-help-module-name"><strong>Cycle Count</strong><small>Hitung berkala, lanjut sesi, kalender, dan rekap harian</small></span>
+                <span class="v14-help-chevron" aria-hidden="true"></span>
+              </summary>
+              <div class="v14-help-body">
+                <div class="v14-help-topline">
+                  <p>Penghitungan terjadwal sebagian item gudang untuk menjaga akurasi persediaan secara berkelanjutan.</p>
+                  <a class="v14-help-link" href="#cycle">Buka Cycle count →</a>
+                </div>
+                <ol class="v14-help-flow v14-help-flow-four" aria-label="Alur cycle count">
+                  <li><b>Pilih target</b><span>Gudang &amp; klasifikasi</span></li>
+                  <li><b>Mulai/lanjutkan</b><span>Daftar tersimpan</span></li>
+                  <li><b>Catat fisik</b><span>Per blok/rak</span></li>
+                  <li><b>Akhiri sesi</b><span>Periksa hasil</span></li>
+                </ol>
+
+                <h3>1. Siapkan target dan sesi</h3>
+                <ol>
+                  <li>Pilih Perusahaan, Gudang, dan <strong>Target item</strong> (contoh: 20, bilangan bulat minimal 1). Pilih Manufacture, Brand, Subbrand jika perlu.</li>
+                  <li>Admin memilih sesi Operasional/Uji. Tunggu pemeriksaan daftar yang belum selesai.</li>
+                  <li>Jika ada sesi lama yang belum selesai, gunakan <strong>Lanjutkan sesi</strong>. Termasuk sesi yang direncanakan hari sebelumnya: daftar, hasil tersimpan dan stok acuan tetap sama.</li>
+                  <li>Jika siap membuat daftar baru, klik <strong>Mulai sesi</strong>. Waktu stok acuan terlihat pada banner. Setelah sesi selesai, daftar berikutnya melewati item yang sudah dihitung hari ini.</li>
+                </ol>
+
+                <h3>2. Catat dan tutup sesi</h3>
+                <ol>
+                  <li>Cari item atau gunakan <strong>Scan QR</strong>. Klik Hitung atau <strong>Hitung / koreksi</strong>. Isi fisik setiap blok/rak, termasuk 0 untuk stok kosong.</li>
+                  <li>Cycle Count menampilkan Stok acuan, Total fisik dan Selisih pada daftar. Tetap periksa semua lokasi barang; jangan menganggap angka sistem pasti sesuai.</li>
+                  <li>Pantau <strong>Target sesi</strong>, <strong>Sudah dihitung</strong>, dan <strong>Sisa hitungan</strong>. Filter Belum dihitung untuk melengkapi daftar. Jika belum selesai hari ini, lanjutkan sesi tersebut nanti.</li>
+                  <li>Setelah semua item tercatat dan seluruh rak diperiksa, klik <strong>Akhiri sesi</strong> dan konfirmasi. Gunakan <strong>Muat ulang sesi</strong> jika hasil belum terbaru.</li>
+                </ol>
+                <div class="v14-help-note"><b>Stok acuan tidak berganti saat sesi dilanjutkan.</b> Jika ada penerimaan atau pengeluaran barang sesudah jam acuan, rekonsiliasi transaksi sebelum menyimpulkan kekurangan/kelebihan.</div>
+
+                <h3>3. Gunakan kalender aktivitas</h3>
+                <ol>
+                  <li>Pilih bulan; kalender mengikuti gudang, klasifikasi dan jenis sesi yang dipilih.</li>
+                  <li>Perhatikan indikator aktivitas, lalu klik tanggal yang ingin diperiksa.</li>
+                </ol>
+                <div class="v14-help-calendar-legend" aria-label="Keterangan kalender">
+                  <span class="v14-help-legend-active">✓ Ada hitungan</span>
+                  <span class="v14-help-legend-empty">○ Belum ada hitungan</span>
+                  <span class="v14-help-legend-future">– Mendatang</span>
+                </div>
+                <p>Hari dengan hitungan belum tentu targetnya selesai. <strong>Segarkan kalender</strong> untuk memperbarui kegiatan. Tanggal kalender yang dipilih mengisi Tanggal laporan pada Hasil &amp; histori.</p>
+
+                <h3>4. Buka dan baca rekap</h3>
+                <ol>
+                  <li>Klik <strong>Buka hasil &amp; histori</strong> untuk membawa pilihan Cycle Count ke laporan. Periksa tanggal, gudang dan klasifikasi sebelum ekspor.</li>
+                  <li>Gunakan <strong>Ekspor Excel cycle count</strong> untuk rekap harian dan detail per rak (sesuai hak akses).</li>
+                  <li>Bedakan <strong>Total Qty hari ini</strong> (catatan pada tanggal laporan) dengan <strong>Total Fisik Sesi</strong> (total sesi). Jika sesi lintas hari, kedua angka tersebut bisa berbeda.</li>
+                </ol>
+              </div>
+            </details>
+
+            <details class="v14-help-module v14-help-qr">
+              <summary>
+                <span class="v14-help-icon" aria-hidden="true">▤</span>
+                <span class="v14-help-module-name"><strong>QR Item &amp; Lokasi</strong><small>Label individual, impor Excel, cetak massal, dan scan</small></span>
+                <span class="v14-help-chevron" aria-hidden="true"></span>
+              </summary>
+              <div class="v14-help-body">
+                <div class="v14-help-topline">
+                  <p>Buat label untuk identitas barang pada perusahaan, gudang, lokasi dan rak yang tepat. Format QR V14 adalah QR v2.</p>
+                  <a class="v14-help-link" href="#qr">Buka QR item &amp; lokasi →</a>
+                </div>
+
+                <h3>1. Buat label satuan</h3>
+                <ol>
+                  <li>Pilih perusahaan dan gudang. Tunggu daftar item dimuat.</li>
+                  <li>Cari kode/nama pada <strong>Cari item</strong>, lalu pilih Item code yang benar.</li>
+                  <li>Isi <strong>Lokasi</strong> (contoh: Area A) dan <strong>Rak</strong> (contoh: A-01). Satu barang di dua rak perlu label berbeda.</li>
+                  <li>Klik <strong>Buat QR</strong>. Cocokkan kode dan deskripsi pada pratinjau, lalu pilih <strong>Unduh PNG</strong> atau <strong>Cetak label</strong>.</li>
+                </ol>
+
+                <h3>2. Buat label massal melalui Excel</h3>
+                <ol>
+                  <li>Pada panel Buat label dari Excel, klik <strong>Unduh template Excel</strong>. Isi lembar <strong>Label QR</strong>, satu baris per label.</li>
+                  <li>Isi Item Code, Lokasi dan Rak. Untuk satu gudang yang sudah dipilih di web, Perusahaan dan Kode Gudang boleh kosong pada file. Untuk banyak gudang, isi perusahaan serta kode gudang per baris. Isi Cabang untuk membedakan kode gudang yang sama bila pilihan di web tidak cukup.</li>
+                  <li>Deskripsi Barang dapat dikosongkan agar diambil dari master. Simpan Item Code, Kode Gudang, Rak sebagai teks agar nol awal tidak hilang.</li>
+                </ol>
+                <div class="v14-help-table-wrap">
+                  <table class="v14-help-table v14-help-excel-table">
+                    <caption>Contoh pengisian untuk gudang yang sudah dipilih di web (kode item dan rak ilustrasi).</caption>
+                    <thead><tr><th scope="col">Item Code</th><th scope="col">Lokasi</th><th scope="col">Rak</th></tr></thead>
+                    <tbody><tr><td>000123</td><td>Area A</td><td>A-01</td></tr><tr><td>000123</td><td>Area A</td><td>A-02</td></tr><tr><td>000456</td><td>Area B</td><td>B-01</td></tr></tbody>
+                  </table>
+                </div>
+                <ol start="4">
+                  <li>Pilih file .xlsx, .xls atau .csv. Klik <strong>Buat label dari file</strong>. Tunggu pencocokan dengan master.</li>
+                  <li>Periksa jumlah label yang berhasil. Buka <strong>Lihat baris yang dilewati</strong> jika ada: misalnya item tidak ditemukan, gudang tidak cocok, kolom kosong, atau baris duplikat.</li>
+                  <li>Perbaiki dan impor kembali file jika diperlukan. Periksa pratinjau; <strong>Cetak semua label</strong> mencetak semua label valid, termasuk halaman lain yang tidak sedang terlihat. Label individual juga bisa diunduh atau dicetak.</li>
+                </ol>
+
+                <h3>3. Gunakan label saat menghitung</h3>
+                <ul>
+                  <li>Tempel label pada barang/rak yang sesuai. Pastikan QR kontras, tidak tertutup, tidak terlipat, serta dapat dipindai. Uji cetak dahulu sebelum mencetak massal.</li>
+                  <li>Masuk ke sesi hitung aktif dan klik <strong>Scan QR</strong>. Jika QR memiliki data lokasi/rak, form hitung akan mengisinya; tetap cocokkan dengan lokasi sebenarnya.</li>
+                  <li>Jika kamera tidak tersedia, gunakan <strong>Coba kamera lagi</strong>, <strong>Scan foto QR</strong> atau ketik Item code secara manual → <strong>Buka barang</strong>. Berikan izin kamera browser pada situs HTTPS. Isi rak sendiri apabila tidak terbaca.</li>
+                  <li>Untuk sesi gabungan, kode item yang sama dapat ada di beberapa perusahaan/gudang. Gunakan label yang menyimpan identitas lengkap atau pilih item dari daftar untuk menghindari ambiguitas.</li>
+                </ul>
+                <div class="v14-help-note"><b>QR bukan data jumlah stok.</b> Label menyimpan identitas barang, perusahaan, gudang, lokasi dan rak, serta cabang/deskripsi jika tersedia. Jika barang berpindah, buat label yang sesuai lokasi barunya.</div>
+              </div>
+            </details>
+          </section>
+
+          <section class="panel v14-help v14-help-reference">
+            <h2>Referensi pencatatan fisik</h2>
+            <p class="v14-help-caption">Berlaku untuk Stok Opname dan Cycle Count.</p>
+
+            <details class="v14-help-sub">
+              <summary>Cara mencatat fisik per rak</summary>
+              <div>
+                <ol>
+                  <li>Buka formulir Hitung dari item daftar atau Scan QR. Periksa kode barang, perusahaan/gudang, dan satuan.</li>
+                  <li>Masukkan <strong>Jumlah fisik</strong> sesuai satuan. Masukkan 0 untuk stok kosong. Jangan memakai pemisah ribuan; titik atau koma dapat digunakan sebagai pemisah desimal.</li>
+                  <li>Isi <strong>Blok / lokasi</strong> jika ada, serta <strong>Rak</strong> (wajib). Isi satuan bila belum ada, dan Catatan bila diperlukan. Konsisten menggunakan kode blok/rak yang sama.</li>
+                  <li>Klik <strong>Simpan hitungan</strong>, pastikan muncul notifikasi bahwa hitungan tercatat. Untuk stok di rak lain, ulangi penghitungan dengan kode rak yang berbeda.</li>
+                </ol>
+                <div class="v14-help-note"><strong>Kalkulator:</strong> Contoh 12 karton × 24 pcs + 5 pcs satuan = 293 pcs. Buka Kalkulator, masukkan perhitungan, klik <strong>Gunakan hasil ke jumlah fisik</strong>, lalu Simpan hitungan. Gunakan faktor isi kemasan yang benar.</div>
+              </div>
+            </details>
+
+            <details class="v14-help-sub">
+              <summary>Kapan memilih Tambah jumlah atau Ganti hitungan?</summary>
+              <div>
+                <p>Jika item, blok dan rak sudah pernah dicatat pada tahap yang aktif, sistem meminta pilihan tindakan. Periksa histori dan gunakan salah satu sesuai kebutuhan.</p>
+                <div class="v14-help-two">
+                  <div class="v14-help-count-example v14-help-add"><strong>Tambah jumlah</strong><p>Awal 10 pcs, ditemukan tambahan 3 pcs yang belum masuk hitungan rak.</p><span>Masukkan 3</span><b>10 + 3 = 13 pcs</b><small>Hasil total rak 13 pcs.</small></div>
+                  <div class="v14-help-count-example v14-help-replace"><strong>Ganti hitungan</strong><p>Awal 10 pcs, seluruh rak dihitung ulang dan fisik sebenarnya 12 pcs.</p><span>Masukkan 12</span><b>10 → 12 pcs</b><small>Hasil total rak 12 pcs, bukan 22.</small></div>
+                </div>
+                <p>Jika ragu, pilih <strong>Kembali</strong> dan periksa catatan lama. Jangan gunakan Tambah jumlah untuk memasukkan ulang seluruh rak.</p>
+              </div>
+            </details>
+
+            <details class="v14-help-sub">
+              <summary>Barang temuan tidak ada di daftar hitung</summary>
+              <div>
+                <ol>
+                  <li>Pada tahap yang mengizinkan penambahan temuan, klik <strong>Tambahkan item temuan</strong>. Tombol tersedia pada Hit 1 atau Cycle Count yang mendukung temuan.</li>
+                  <li>Pilih perusahaan/gudang, isi Item Code atau klik <strong>Scan QR item temuan</strong>. Periksa deskripsi dan satuan yang terisi; lengkapi apabila belum ada di master.</li>
+                  <li>Klik <strong>Tambahkan dan hitung</strong>, lalu catat jumlah fisik dan rak. Jangan mencatat temuan menggunakan item code milik barang lain.</li>
+                  <li>Validator/Admin dapat mengekspor item temuan di Hasil &amp; histori dengan tanggal dan jenis hitung yang sesuai.</li>
+                </ol>
+                <p>Temuan dapat memiliki saldo pembanding nol, kosong/tidak terdaftar, atau berada di luar daftar Excel. Jika stok sistem tidak tersedia, jangan menganggapnya otomatis nol.</p>
+              </div>
+            </details>
+
+            <details class="v14-help-sub">
+              <summary>Solusi kendala yang sering terjadi</summary>
+              <div>
+                <dl class="v14-help-definitions">
+                  <div><dt>Tombol tidak muncul atau tidak aktif</dt><dd>Periksa hak akses, tahap sesi, cakupan gudang, dan apakah klasifikasi sudah selesai dimuat.</dd></div>
+                  <div><dt>QR dari gudang/cabang yang berbeda</dt><dd>Periksa sesi dan identitas label. Gunakan label yang tepat atau cari barang pada daftar. Jangan mengubah cakupan hanya untuk melewati kesalahan.</dd></div>
+                  <div><dt>Item tidak tercantum</dt><dd>Periksa tahap (Hit 2 hanya memuat selisih), perusahaan, gudang, dan filter. Gunakan item temuan jika barang memang tidak terdaftar dan fungsi tersedia.</dd></div>
+                  <div><dt>Tidak bisa mengakhiri tahap hitung</dt><dd>Filter Belum dihitung; semua item yang diwajibkan tahap tersebut harus memiliki catatan, termasuk jumlah nol jika kosong.</dd></div>
+                  <div><dt>Koneksi terputus atau simpan belum pasti</dt><dd>Periksa jaringan, gunakan Muat ulang sesi dan Histori hitungan saya sebelum menyimpan ulang agar tidak terjadi penambahan ganda.</dd></div>
+                  <div><dt>Laporan kosong atau angka berbeda</dt><dd>Periksa tanggal WIB, jenis hitung, mode sesi, perusahaan/gudang/klasifikasi, hak akses serta status sesi. Bedakan waktu stok acuan dan tanggal pencatatan.</dd></div>
+                </dl>
+                <p>Hubungi Admin/IT bila kesalahan berulang. Sampaikan nama sesi, perusahaan, gudang, item code, waktu kejadian dan pesan kesalahan; jangan mengirim kata sandi.</p>
+              </div>
+            </details>
+
+            <div class="v14-help-preflight v14-help-finish">
+              <h3>Sebelum meninggalkan sesi</h3>
+              <ul>
+                <li>Pastikan hitungan terakhir tersimpan dan tidak ada rak terlewat.</li>
+                <li>Periksa filter Belum dihitung/Belum divalidasi dan progres tahap.</li>
+                <li>Akhiri tahap hanya jika seluruh pemeriksaan yang diwajibkan sudah siap. Jika belum, gunakan sesi tersimpan untuk melanjutkan.</li>
+                <li>Keluar dari akun jika menggunakan perangkat bersama.</li>
+              </ul>
+            </div>
+          </section>
+        </section>
         <footer><span>PT Central Utama Indowarna</span><span>Inventory Control · WIB</span></footer>
       </main>
     </div>
