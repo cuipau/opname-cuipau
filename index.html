@@ -103,6 +103,12 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
     .report-progress{display:flex;align-items:center;gap:8px;white-space:nowrap}
     .report-progress progress{width:90px;accent-color:var(--blue)}
     #coverage-table .data-table,#count-history .data-table{min-width:640px}
+    .admin-branches summary{cursor:pointer;color:var(--navy);font-weight:700}
+    .admin-branches .branch-list{margin-block:8px;max-height:220px;overflow:auto;padding:4px}
+    .admin-branches .branch-list label{display:flex;align-items:center;gap:8px;padding:4px 0}
+    .admin-branches input[type="checkbox"]{appearance:auto;width:18px;height:18px;min-height:0;margin:0;accent-color:var(--navy)}
+    #cycle-monthly-daily{max-height:390px;overflow:auto}
+    #cycle-monthly-table th.num,#cycle-monthly-table td.num{white-space:nowrap}
     .calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:10px}
     .calendar-weekday{text-align:center;color:var(--grey);font-size:13px;padding:4px 0}
     .calendar-day{min-width:0;min-height:72px;padding:8px;text-align:left;border:1px solid var(--border);border-radius:7px;background:#fff;color:var(--navy)}
@@ -185,7 +191,7 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
         <button class="nav" data-view="panduan"><span>?</span>Panduan</button>
         <button class="nav" data-view="admin" hidden><span>⚙</span>Admin</button>
       </nav>
-      <div class="sidebar-foot">CUI INVENTORY / V13.3</div>
+      <div class="sidebar-foot">CUI INVENTORY / V14</div>
     </aside>
     <div class="workspace">
       <header class="topbar"><span class="breadcrumb">Operasional / Supply Chain / <strong id="crumb">Stok opname</strong></span><div class="account"><span id="account-email" class="account-email"></span><span id="account-role" class="tag blue"></span><button id="logout-button" class="secondary">Keluar</button></div></header>
@@ -249,6 +255,15 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
             <div class="classification-grid"><label>Tanggal laporan (WIB)<input id="cycle-export-date" type="date"></label><label>Jenis hitung<select id="report-type"><option value="opname">Stok opname</option><option value="cycle">Cycle count</option></select></label>
               <label id="report-mode-label" hidden>Jenis sesi<select id="report-mode"><option value="production">Operasional</option><option value="test">Uji</option></select></label></div>
             <p id="coverage-status" class="activity-line muted" role="status"></p><div id="coverage-table"></div>
+          </section>
+          <section class="panel">
+            <div class="panel-head"><div><h2>Aktivitas Cycle Count bulanan</h2><p>Hari aktif memiliki minimal satu pencatatan fisik. SKU unik dihitung per perusahaan dan gudang dalam cabang.</p></div></div>
+            <div class="classification-grid">
+              <label>Bulan laporan (WIB)<input id="cycle-report-month" type="month"></label>
+              <label>Cabang<select id="cycle-report-branch" disabled><option value="">Semua cabang yang dapat diakses</option></select></label>
+            </div>
+            <p id="cycle-monthly-status" class="activity-line muted" role="status"></p>
+            <div id="cycle-monthly-table"></div>
           </section>
           <section class="panel">
             <div class="panel-head"><div><h2>Histori hitungan saya</h2><p>Lihat waktu pencatatan, lokasi, dan tindakan untuk hitungan yang Anda simpan.</p></div></div>
@@ -326,7 +341,7 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
         </section></section>
         <section id="view-admin" class="view" hidden>
           <section class="panel">
-            <div class="panel-head"><div><h2>Akses pengguna</h2><p>Setujui cabang dan pilih peran untuk permintaan yang masuk.</p></div><button id="admin-users-refresh" type="button" class="secondary">Muat ulang pengguna</button></div>
+            <div class="panel-head"><div><h2>Akses pengguna</h2><p>Tetapkan peran dan centang cabang yang boleh diakses setiap pengguna.</p></div><button id="admin-users-refresh" type="button" class="secondary">Muat ulang pengguna</button></div>
             <div id="admin-users"></div>
           </section>
           <section class="panel">
@@ -413,6 +428,7 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
     const queue={opname:{page:1,query:'',filter:''},cycle:{page:1,query:'',filter:''}};
     const resultPage={number:1,query:'',company:''};
     let reportVersion=0,historyVersion=0,historyOffset=0;
+    let monthlyCycleVersion=0,monthlyCycle=null;
     let foundDraft=null;
     let cameraJob=null,scannerLibraryRequest=null;
     let cameraReaderNumber=0;
@@ -490,7 +506,7 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
       const company=$(companyId).value;
       fillSelect(warehouseId,metaCombos.filter(row=>row.company===company).map(row=>({
         value:warehouseValue(row.company,row.warehouseCode,row.branch),
-        label:row.warehouse+' ('+row.warehouseCode+')'+(isAdmin()&&row.branchLabel?' · '+row.branchLabel:''),
+        label:row.warehouse+' ('+row.warehouseCode+')'+(showsBranchLabels()&&row.branchLabel?' · '+row.branchLabel:''),
       })),'Pilih gudang…');
       $(warehouseId).disabled=!company;
     }
@@ -589,7 +605,7 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
       sessions=response.data||[];
       fillSelect('session-select',sessions.map(session=>({
         value:session.id,label:(session.is_test?'[UJI] ':'')+session.campaign+' · '+(session.stock_grouped?session.company:session.warehouse_code)+
-          ((isAdmin()||session.stock_grouped)&&session.branch?' · '+session.branch:'')+
+          ((showsBranchLabels()||session.stock_grouped)&&session.branch?' · '+session.branch:'')+
           (session.workflow_version===5?' · '+sourceLabel(session)+' · '+scopeCaption(storedClassification(session))+' · '+stageLabels[session.status]:' · Arsip lama'),
       })),'Pilih sesi…');
     }
@@ -623,8 +639,10 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
       }
     }
     function renderRoleAccess(){
-      const branch=access.branches.find(row=>row.key===access.branch)?.label;
-      $('account-role').textContent=roleLabels[access.role]+(branch?' · '+branch:' · Semua cabang');
+      const branchNames=assignedBranches(access).map(key=>branchLabel(key));
+      const branchSummary=isAdmin()?'Semua cabang':branchNames.join(', ')||'Cabang belum ditetapkan';
+      $('account-role').textContent=roleLabels[access.role]+' · '+branchSummary;
+      $('account-role').title=branchSummary;
       document.querySelector('[data-view="admin"]').hidden=!isAdmin();
       $('opname-report-panel').hidden=!canValidate();
       $('found-export-panel').hidden=!canValidate();
@@ -747,6 +765,12 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
       resetMasterStatus();
       reportVersion++;
       historyVersion++;
+      monthlyCycleVersion++;
+      monthlyCycle=null;
+      $('cycle-monthly-table').replaceChildren();
+      $('cycle-monthly-status').textContent='';
+      fillSelect('cycle-report-branch',[],'Semua cabang yang dapat diakses');
+      $('cycle-report-branch').disabled=true;
       foundDraft=null;
       historyOffset=0;
       $('coverage-table').replaceChildren();
@@ -2089,8 +2113,68 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
         host.innerHTML='<div class="table-wrap"><table class="data-table"><thead><tr><th>Barang</th><th>Gudang dan rak</th><th>Sesi</th><th>Hitungan</th><th>Waktu (WIB)</th><th>Status</th></tr></thead><tbody>'+body+'</tbody></table></div>';
       }catch(error){if(version===historyVersion)status.textContent=error.message}
     }
+    function assignedBranches(profile){
+      return profile.branch_keys??(profile.branch?[profile.branch]:[]);
+    }
+    function showsBranchLabels(){
+      return isAdmin()||assignedBranches(access??{}).length>1;
+    }
+    function branchLabel(key){
+      return access.branches.find(row=>row.key===key)?.label||key||'Cabang belum ditetapkan';
+    }
+    async function loadMonthlyCycle(){
+      const version=++monthlyCycleVersion;
+      const month=$('cycle-report-month').value;
+      const status=$('cycle-monthly-status');
+      const branch=$('cycle-report-branch');
+      monthlyCycle=null;
+      $('cycle-monthly-table').replaceChildren();
+      branch.disabled=true;
+      if(!month){status.textContent='Pilih bulan laporan.';return}
+      status.textContent='Memuat aktivitas Cycle Count…';
+      try{
+        const data=await rpc('cui_cycle_monthly_activity',{p_month:month+'-01',p_test:reportParams().p_test});
+        if(version!==monthlyCycleVersion)return;
+        const allowedBranches=isAdmin()?access.branches.map(row=>row.key):assignedBranches(access);
+        const keys=new Set([...allowedBranches,...data.branches.map(row=>row.branch)]);
+        const choices=[...keys].map(key=>({value:key,label:branchLabel(key)}))
+          .sort((a,b)=>a.label.localeCompare(b.label,'id'));
+        const selected=branch.value;
+        fillSelect('cycle-report-branch',choices,'Semua cabang yang dapat diakses');
+        branch.value=keys.has(selected)?selected:'';
+        branch.disabled=choices.length===0;
+        monthlyCycle={...data,choices};
+        renderMonthlyCycle();
+      }catch(error){
+        if(version===monthlyCycleVersion)status.textContent=error.message;
+      }
+    }
+    function renderMonthlyCycle(){
+      if(!monthlyCycle)return;
+      const {overall,branches,daily,choices}=monthlyCycle;
+      const selected=$('cycle-report-branch').value;
+      const totals=new Map(branches.map(row=>[row.branch,row]));
+      const summaryRows=choices.filter(row=>!selected||row.value===selected).map(row=>{
+        const counts=totals.get(row.value);
+        return '<tr><td>'+esc(row.label)+'</td><td class="num">'+num(counts?.days??0)+
+          '</td><td class="num">'+num(counts?.items??0)+'</td></tr>';
+      }).join('');
+      const totalRow=selected?'':'<tfoot><tr><td><strong>Total cakupan</strong></td><td class="num">'+num(overall.days)+
+        '</td><td class="num">'+num(overall.items)+'</td></tr></tfoot>';
+      const dailyRows=daily.filter(row=>!selected||row.branch===selected).map(row=>
+        '<tr><td>'+esc(dateWib(row.day))+'</td><td>'+esc(branchLabel(row.branch))+
+        '</td><td class="num">'+num(row.items)+'</td></tr>'
+      ).join('');
+      $('cycle-monthly-status').textContent=dailyRows?'':'Belum ada hitungan Cycle Count pada bulan dan cabang yang dipilih.';
+      $('cycle-monthly-table').innerHTML='<div class="table-wrap"><table class="data-table"><thead><tr><th>Cabang</th>'+
+        '<th class="num">Hari aktif</th><th class="num">SKU unik bulan ini</th></tr></thead><tbody>'+summaryRows+
+        '</tbody>'+totalRow+'</table></div>'+
+        (dailyRows?'<h3>Rincian per tanggal</h3><div id="cycle-monthly-daily" class="table-wrap" tabindex="0" aria-label="Aktivitas harian">'+
+        '<table class="data-table"><thead><tr><th>Tanggal (WIB)</th><th>Cabang</th><th class="num">SKU unik hari itu</th></tr></thead>'+
+        '<tbody>'+dailyRows+'</tbody></table></div>':'');
+    }
     async function refreshReports(){
-      await Promise.all([loadCoverage(),loadCountHistory()]);
+      await Promise.all([loadCoverage(),loadCountHistory(),loadMonthlyCycle()]);
     }
     function renderResults(){
       const output=$('results-content');
@@ -2207,13 +2291,18 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
           const email='<td><strong>'+esc(user.email)+'</strong><br>'+esc(labels[user.status]||user.status)+'</td>';
           if(user.role==='admin')return '<tr>'+email+'<td>Admin</td><td>Semua cabang</td><td>Akun Admin</td></tr>';
           const selectedRole=user.role||'counter';
-          const selectedBranch=user.branch||user.requested_branch||'';
+          const selectedBranches=assignedBranches(user);
+          const assigned=new Set(selectedBranches.length?selectedBranches:user.requested_branch?[user.requested_branch]:[]);
           const roles=['counter','validator'].map(role=>'<option value="'+role+'" '+(role===selectedRole?'selected':'')+'>'+roleLabels[role]+'</option>').join('');
-          const options=branchChoices.map(row=>'<option value="'+esc(row.key)+'" '+(row.key===selectedBranch?'selected':'')+'>'+esc(row.label)+'</option>').join('');
+          const missing=[...assigned].filter(key=>!branchChoices.some(row=>row.key===key)).map(key=>({key,label:key+' (di luar master)'}));
+          const options=[...branchChoices,...missing].map(row=>'<label><input type="checkbox" data-access-branch value="'+esc(row.key)+'"'+
+            (assigned.has(row.key)?' checked':'')+'> '+esc(row.label)+'</label>').join('');
+          const selectedLabels=[...assigned].map(key=>branchLabel(key));
           const requested=branchChoices.find(row=>row.key===user.requested_branch)?.label;
           return '<tr>'+email+
             '<td><select data-access-role aria-label="Peran '+esc(user.email)+'">'+roles+'</select></td>'+
-            '<td><select data-access-branch aria-label="Cabang '+esc(user.email)+'"><option value="">Pilih cabang…</option>'+options+'</select>'+
+            '<td><details class="admin-branches"><summary>'+esc(selectedLabels.join(', ')||'Pilih cabang…')+
+            '</summary><div class="branch-list" role="group" aria-label="Cabang '+esc(user.email)+'">'+options+'</div></details>'+
             (requested?'<small>Permintaan '+esc(requested)+'</small>':'')+'</td>'+
             '<td><div class="button-row"><button type="button" class="primary" data-user-access="active" data-user-id="'+esc(user.id)+'">'+
             (user.status==='pending'?'Setujui':user.status==='blocked'?'Aktifkan':'Simpan')+'</button>'+
@@ -2225,11 +2314,11 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
       const row=button.closest('tr');
       const status=button.dataset.userAccess;
       if(status==='blocked'&&!confirm('Blokir akses aplikasi untuk akun ini?'))return;
-      const branch=row.querySelector('[data-access-branch]').value;
-      if(status==='active'&&!branch)throw Error('Pilih cabang terlebih dahulu.');
-      await rpc('cui_admin_user_access',{
+      const branches=[...row.querySelectorAll('[data-access-branch]:checked')].map(input=>input.value);
+      if(status==='active'&&!branches.length)throw Error('Pilih minimal satu cabang.');
+      await rpc('cui_admin_user_access_v14',{
         p_user:button.dataset.userId,p_role:row.querySelector('[data-access-role]').value,
-        p_branch:branch||null,p_status:status,
+        p_branches:branches,p_status:status,
       });
       await loadAdminUsers();
       toast('Akses pengguna tersimpan.');
@@ -2343,6 +2432,12 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
       event.preventDefault();
       doWork(event.submitter,requestBranch,'access-error');
     });
+    $('admin-users').addEventListener('change',event=>{
+      if(!event.target.matches('[data-access-branch]'))return;
+      const picker=event.target.closest('details');
+      const selected=[...picker.querySelectorAll('[data-access-branch]:checked')].map(input=>branchLabel(input.value));
+      picker.querySelector('summary').textContent=selected.join(', ')||'Pilih cabang…';
+    });
     $('admin-users-refresh').addEventListener('click',event=>doWork(event.currentTarget,loadAdminUsers));
     $('admin-session-search').addEventListener('submit',event=>{
       event.preventDefault();
@@ -2430,6 +2525,7 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
     $('cycle-open-report').addEventListener('click',()=>{
       $('report-type').value='cycle';
       $('report-mode').value=$('cycle-mode').value;
+      $('cycle-report-month').value=$('cycle-export-date').value.slice(0,7)||today().slice(0,7);
       copyCycleReportScope();
       setView('hasil');
     });
@@ -2439,6 +2535,8 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
     $('export-button').addEventListener('click',event=>doWork(event.currentTarget,exportOpname));
     $('found-export').addEventListener('click',event=>doWork(event.currentTarget,exportFound));
     $('report-refresh').addEventListener('click',event=>doWork(event.currentTarget,refreshReports));
+    $('cycle-report-month').addEventListener('change',loadMonthlyCycle);
+    $('cycle-report-branch').addEventListener('change',renderMonthlyCycle);
     for(const id of ['cycle-export-date','report-type','report-mode'])$(id).addEventListener('change',refreshReports);
     $('history-search').addEventListener('submit',event=>{event.preventDefault();loadCountHistory()});
     $('history-prev').addEventListener('click',()=>loadCountHistory(Math.max(0,historyOffset-30)));
@@ -2549,7 +2647,7 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
     });
     $('campaign').value='SO '+today();
     $('cycle-export-date').value=today();
-    $('cycle-month').value=today().slice(0,7);
+    $('cycle-month').value=$('cycle-report-month').value=today().slice(0,7);
     renderCalendar();
     initAuth();
   </script>
